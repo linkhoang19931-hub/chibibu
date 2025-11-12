@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Linh yêu Chi 💘</title>
+  <meta name="description" content="Trang nhỏ xinh để nói rằng Linh yêu Chi rất nhiều!" />
+  <meta name="theme-color" content="#ff6b81" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#1f2937}
+    body{margin:0;font-family:Inter,system-ui;background:linear-gradient(120deg,#ff9a9e,#fad0c4,#f6d365);background-size:200% 200%;animation:bgShift 18s ease-in-out infinite;overflow:hidden}
+    @keyframes bgShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    h1{text-align:center;padding:3rem 1rem .5rem;font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4rem);color:#1a1a1a;text-shadow:0 2px 16px #ffffff77}
+    p.lead{margin:0 1rem 1rem;text-align:center;color:#2b2b2b;font-size:1.1rem}
+    .gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding:1.25rem}
+    .gallery img{width:160px;height:160px;image-rendering:pixelated;border-radius:12px;border:2px solid #fff;box-shadow:0 6px 10px #0002;background:#fff}
+    footer{text-align:center;padding:2rem 1rem;font-size:.9rem;color:#222}
+    /* multi cats */
+    .cat{position:fixed;width:64px;height:64px;image-rendering:pixelated;pointer-events:none;will-change:transform}
+    .toolbar{position:fixed;right:.75rem;bottom:.75rem;background:#ffffffcc;border:1px solid #fff;border-radius:12px;padding:.4rem .6rem;display:flex;gap:.4rem;align-items:center;box-shadow:0 8px 22px #0002}
+    .btn{border:1px solid #00000014;background:#fff;border-radius:10px;padding:.35rem .6rem;font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+  <h1>Linh yêu Chi 💖</h1>
+  <p class="lead">Trang nhỏ này để nói điều lớn: anh yêu em hôm nay, ngày mai, và mãi mãi. 🥰</p>
+
+  <!-- 🖼️ Gallery mèo pixel (ảnh từ CDN/GitHub). Thay các URL dưới bằng link ảnh trong repo của bạn nếu muốn. -->
+  <div class="gallery" id="gallery">
+    <img alt="mèo 1" src="https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-pink.png">
+    <img alt="mèo 2" src="https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-yellow.png">
+    <img alt="mèo 3" src="https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-orange.png">
+    <img alt="mèo 4" src="https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-gray.png">
+  </div>
+
+  <!-- 🎵 Nhạc lofi: autoplay loop (bị tắt tiếng theo chính sách trình duyệt ➜ bấm Unmute để nghe) -->
+  <audio id="bgm" loop autoplay muted>
+    <!-- Bạn có thể thay bằng file của bạn: <source src="music.mp3" type="audio/mpeg"> -->
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2e6f1a4f0d.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 🐈 5 chú mèo chạy ngẫu nhiên -->
+  <img class="cat" id="cat0" alt="cat0" src="https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-pink.png">
+  <img class="cat" id="cat1" alt="cat1" src="https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-yellow.png">
+  <img class="cat" id="cat2" alt="cat2" src="https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-orange.png">
+  <img class="cat" id="cat3" alt="cat3" src="https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-gray.png">
+  <img class="cat" id="cat4" alt="cat4" src="https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-white.png">
+
+  <div class="toolbar">
+    <button class="btn" id="toggleMusic">🔊 Unmute</button>
+    <button class="btn" id="moreCats">➕ Thêm mèo</button>
+  </div>
+
+  <footer>Made with 🐱💗 by Linh dành cho Chi</footer>
+
+  <script>
+    // ===============================
+    // 🎵 Music controls
+    // ===============================
+    const bgm = document.getElementById('bgm');
+    const toggleBtn = document.getElementById('toggleMusic');
+    async function unmute(){
+      try{ bgm.muted = !bgm.muted; if(!bgm.paused) await bgm.play(); toggleBtn.textContent = bgm.muted ? '🔇 Mute' : '🔊 Mute'; }
+      catch(e){ console.log(e); }
+    }
+    toggleBtn.addEventListener('click', unmute);
+    // unmute tự động khi user tương tác lần đầu
+    ['click','keydown','touchstart'].forEach(evt=>document.addEventListener(evt,()=>{ if(bgm.muted){ bgm.muted=false; bgm.play().catch(()=>{}); toggleBtn.textContent='🔊 Mute'; } },{once:true}));
+
+    // ===============================
+    // 🐈 Cats — random walkers (5+) 
+    // ===============================
+    const catSources = [
+      'https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-pink.png',
+      'https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-yellow.png',
+      'https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-orange.png',
+      'https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-gray.png',
+      'https://raw.githubusercontent.com/arasgungore/pixel-art-assets/main/cats/cat-white.png'
+    ];
+
+    function makeWalker(img){
+      const speed = 0.6 + Math.random()*0.9; // px per ms
+      let x = Math.random()*(innerWidth-64), y = Math.random()*(innerHeight-120)+40;
+      let vx = (Math.random()<0.5?-1:1) * (0.04+Math.random()*0.08) * speed * 16; // per frame
+      let vy = (Math.random()<0.5?-1:1) * (0.02+Math.random()*0.06) * speed * 16;
+      function step(){
+        x += vx; y += vy;
+        if(x<0){x=0; vx*=-1; img.style.transform='scaleX(1)'}
+        if(x>innerWidth-64){x=innerWidth-64; vx*=-1; img.style.transform='scaleX(-1)'}
+        if(y<40){y=40; vy*=-1}
+        if(y>innerHeight-80){y=innerHeight-80; vy*=-1}
+        img.style.left = x+'px';
+        img.style.top = y+'px';
+        requestAnimationFrame(step);
+      }
+      // hướng ban đầu
+      img.style.transform = vx>0 ? 'scaleX(1)' : 'scaleX(-1)';
+      step();
+    }
+
+    // khởi tạo 5 mèo có sẵn
+    for(let i=0;i<5;i++){
+      const el = document.getElementById('cat'+i);
+      if(el) makeWalker(el);
+    }
+
+    // thêm mèo mới khi bấm ➕ (random sprite)
+    document.getElementById('moreCats').addEventListener('click', ()=>{
+      const img = document.createElement('img');
+      img.className='cat';
+      img.src = catSources[Math.floor(Math.random()*catSources.length)];
+      img.alt = 'cat-extra';
+      document.body.appendChild(img);
+      makeWalker(img);
+    });
+
+    // fallback: nếu ảnh CDN lỗi → đổi sang emoji mèo để vẫn hiển thị
+    document.querySelectorAll('img.cat, .gallery img').forEach(el=>{
+      el.addEventListener('error', ()=>{
+        el.remove();
+        const span=document.createElement('div');
+        span.textContent='🐱';
+        span.style.position='fixed';
+        span.style.fontSize='42px';
+        span.style.filter='drop-shadow(0 6px 12px #0002)';
+        document.body.appendChild(span);
+        // cho emoji cũng chạy
+        span.className='cat';
+        makeWalker(span);
+      });
+    });
+  </script>
+</body>
+</html>
